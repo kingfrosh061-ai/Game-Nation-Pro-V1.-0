@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <title>Game Nation Pro</title>
+  <meta name="description" content="Game Nation Pro — Play. Compete. Connect.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#home" data-route="home"><span class="brand-mark">GN</span><span>GAME NATION <b>PRO</b></span></a>
+      <nav class="desktop-nav">
+        <a href="#home">Home</a><a href="#games">Games</a><a href="#leaderboard">Leaderboard</a><a href="#rooms">Multiplayer</a><a href="#v1status">V1.0</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
+        <button class="profile-chip" id="profileBtn"><span class="avatar">👑</span><span id="navName">KingFrosh</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow">🔥 THE NEXT PLAYGROUND</div>
+          <h1>PLAY.<br><span>COMPETE.</span><br>CONNECT.</h1>
+          <p>One gaming platform for arcade, racing, strategy, Bible games and multiplayer battles.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#games">Explore Games</a>
+            <a class="btn ghost" href="#rooms">Create Room</a>
+          </div>
+          <div class="hero-stats"><span><b id="gameCount">8</b> Games</span><span><b>∞</b> Challenges</span><span><b>24/7</b> Play</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="orb orb1"></div><div class="orb orb2"></div>
+          <div class="featured-card">
+            <span class="featured-tag">FEATURED</span>
+            <div class="game-icon huge">⚔️</div>
+            <h2>Battle Arena</h2><p>Team up. Outplay. Win.</p>
+            <button class="btn primary full" data-game="battle">Play Battle Arena</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="games">
+        <div class="section-head"><div><span class="eyebrow">GAME LIBRARY</span><h2>Choose your battlefield</h2></div><div class="filters" id="filters"></div></div>
+        <div class="game-grid" id="gameGrid"></div>
+      </section>
+
+      <section class="section split-section" id="rooms">
+        <div class="panel room-panel">
+          <span class="eyebrow">MULTIPLAYER</span><h2>Play with your people.</h2>
+          <p>Create a private room, share the code and bring your friends into the match.</p>
+          <div class="room-actions"><button class="btn primary" id="createRoom">Create Room</button><button class="btn ghost" id="joinRoom">Join Room</button></div>
+          <div class="room-code hidden" id="roomCode"></div>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">DAILY CHALLENGE</span><h2>Keep your streak alive.</h2>
+          <div class="challenge"><span class="challenge-icon">🎯</span><div><b>Score 500 points</b><small>Reward: 250 XP</small></div><span class="pill">0/500</span></div>
+          <div class="challenge"><span class="challenge-icon">🏎️</span><div><b>Complete 2 races</b><small>Reward: 150 XP</small></div><span class="pill">0/2</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="leaderboard">
+        <div class="section-head"><div><span class="eyebrow">COMPETITION</span><h2>Top Players</h2></div><span class="pill">This Week</span></div>
+        <div class="leaderboard panel" id="leaderboardList"></div>
+      </section>
+
+      <section class="section" id="profile">
+        <div class="profile-panel panel">
+          <div class="profile-main"><div class="big-avatar">👑</div><div><span class="eyebrow">PLAYER PROFILE</span><h2 id="profileName">KingFrosh</h2><p>Level <b id="level">7</b> • <span id="xp">2,450</span> XP</p></div></div>
+          <div class="xpbar"><span id="xpFill"></span></div>
+          <div class="profile-stats"><div><b>24</b><small>Games Played</small></div><div><b>17</b><small>Wins</small></div><div><b>6</b><small>Achievements</small></div><div><b>#12</b><small>Rank</small></div></div>
+          <div class="achievements"><h3>Achievements</h3><div class="badge-row"><span title="First win">🏆</span><span title="Runner">🏃</span><span title="Chess">♟️</span><span title="Bible Scholar">📖</span><span title="Racer">🏎️</span><span class="locked">🔒</span></div></div>
+        </div>
+      </section>
+    <section class="section" id="v1status">
+  <div class="panel v1-panel">
+    <span class="eyebrow">GAME NATION PRO V1.0</span>
+    <h2>Your platform foundation is ready.</h2>
+    <p>Accounts, XP, achievements, friends, rooms and real-time networking now have a dedicated architecture. Game results can be persisted locally while the production backend is connected.</p>
+    <div class="v1-grid">
+      <span>✅ Player progression</span><span>✅ Friends model</span><span>✅ Room API</span><span>✅ WebSocket layer</span><span>✅ Saved scores</span><span>✅ Mobile UI</span>
+    </div>
+  </div>
+</section>
+</main>
+
+    <footer><div class="brand"><span class="brand-mark">GN</span><span>GAME NATION <b>PRO</b></span></div><p>Play. Compete. Connect.</p><small>© 2026 Game Nation Pro</small></footer>
+  </div>
+
+  <div class="modal hidden" id="gameModal">
+    <div class="modal-card game-modal-card"><button class="close" id="closeModal">×</button><div id="gameContent"></div></div>
+  </div>
+
+  <div class="modal hidden" id="profileModal">
+    <div class="modal-card"><button class="close" id="closeProfile">×</button><span class="eyebrow">PLAYER SETTINGS</span><h2>Your Profile</h2><label>Username<input id="usernameInput" value="KingFrosh" maxlength="18"></label><button class="btn primary full" id="saveProfile">Save Profile</button></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
