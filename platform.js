@@ -1,21 +1,7 @@
-const KEY="gnp_v1_state";
-const defaultState={user:null,friends:[],xp:0,level:1,achievements:[],scores:{},settings:{sound:true}};
-export function loadState(){try{return {...defaultState,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return {...defaultState}}}
+const KEY="gnp_v2_state";
+const base={user:{id:"local",name:"Player",avatar:"GN"},xp:0,level:1,gamesPlayed:0,bestScore:0,achievements:[],scores:{},settings:{sound:true}};
+export function loadState(){try{return {...base,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return structuredClone(base)}}
 export function saveState(s){localStorage.setItem(KEY,JSON.stringify(s))}
-export function ensureGuest(){
-  const s=loadState();
-  if(!s.user)s.user={id:crypto.randomUUID?.()||String(Date.now()),name:"KingFrosh",avatar:"👑"};
-  saveState(s);return s;
-}
-export function awardXP(amount){
-  const s=ensureGuest();s.xp=(s.xp||0)+amount;s.level=1+Math.floor(s.xp/500);saveState(s);return s;
-}
-export function unlock(id){
-  const s=ensureGuest();if(!s.achievements.includes(id))s.achievements.push(id);saveState(s);return s;
-}
-export function recordScore(game,score){
-  const s=ensureGuest();s.scores[game]=Math.max(s.scores[game]||0,score);saveState(s);return s;
-}
-export function addFriend(name){
-  const s=ensureGuest();if(name&&!s.friends.some(f=>f.name===name))s.friends.push({id:crypto.randomUUID?.()||Date.now(),name,status:"offline"});saveState(s);return s;
-}
+export function getState(){return loadState()}
+export function setName(name){const s=loadState();s.user.name=(name||"Player").trim().slice(0,18)||"Player";saveState(s);return s}
+export function finishGame(game,score,xp=Math.max(10,Math.floor(score/20))){const s=loadState();s.gamesPlayed++;s.bestScore=Math.max(s.bestScore||0,score||0);s.scores[game]=Math.max(s.scores[game]||0,score||0);s.xp+=(xp||0);s.level=1+Math.floor(s.xp/500);if(score>=500&&!s.achievements.includes("daily"))s.achievements.push("daily");saveState(s);return s}

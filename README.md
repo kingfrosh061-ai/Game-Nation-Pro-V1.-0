@@ -1,50 +1,35 @@
-# GAME NATION PRO — V1.0
+# Game Nation Pro V2.0 — Premium Game Build
 
-**Play. Compete. Connect.**
+This package is the next development stage of Game Nation Pro.
 
-V1.0 is the complete project package combining the professional game-hub frontend, game modules, local player progression and a real-time multiplayer backend foundation.
+## Included playable games
+- Neon Runner — canvas arcade runner
+- Ludo — board presentation + dice vs computer
+- Chess — local legal-move foundation + simple bot
+- Bible Challenge — timed-style quiz flow, scoring and streaks
+- City Drive — traffic driving prototype
+- Nitro Race — arcade racing + nitro
+- Battle Arena — top-down combat prototype
+- Puzzle Rush — timed puzzle rounds
 
-## Included
-- Responsive gaming dashboard
-- Game categories: Arcade, Board, Strategy, Bible, Driving, Racing, Action, Puzzle
-- Neon Runner playable module
-- Bible Challenge playable module
-- City Drive playable module
-- Battle Arena playable prototype
-- Interactive chess board
-- Ludo/Racing/Puzzle slots ready for full rules engines
-- Player profile, XP, levels and achievements foundation
-- Saved local player state and high scores
-- Leaderboard presentation
-- Daily challenges
-- Friends data model
-- Private room UI
-- Express room API
-- WebSocket multiplayer presence/state/chat foundation
-- Environment configuration template
-- Vite build system
+## Platform
+- Mobile-first responsive UI
+- Player XP, levels, high scores and achievements stored locally
+- Daily challenge
+- Private-room UI
+- V2 multiplayer API/WebSocket foundation retained under `server/`
+- Vite build setup for Vercel
 
-## What V1.0 is NOT
-A single ZIP cannot magically create a production cloud database, public authentication provider, deployed multiplayer server, original commercial art/audio, or guarantee anti-cheat on the internet without deployment and service credentials. Those pieces are scaffolded so they can be connected safely.
+## Deploying to Vercel
+For the frontend, keep the Vercel preset as **Vite** and the Root Directory as `./`.
+The games in this V2 package run in the browser and do not require the Node server for single-player play.
 
-## Run
-1. Install Node.js LTS.
-2. `npm install`
-3. Copy `.env.example` to `.env` and adjust API/WS URLs if needed.
-4. Terminal 1: `npm run server`
-5. Terminal 2: `npm run dev`
-6. Open the Vite URL.
+The `server/` directory is for the future multiplayer deployment. A standard Vercel static frontend deployment does not automatically turn that Node/WebSocket server into a persistent multiplayer server.
 
-## GitHub
-Upload the entire project folder, including `server/`, `games/`, `platform.js`, `package.json`, `.env.example`, `index.html`, `styles.css` and `app.js`.
+## Important
+V2.0 is a substantial playable prototype, not an AAA clone of Subway Surfers, Dr Driving, Ludo or a commercial FPS. It uses original browser-rendered/vector-style graphics so the project is self-contained and copyright-safe. The next stage should add professional art/audio, deeper game rules, accounts/database and a production-authoritative multiplayer backend.
 
-Do NOT upload a real `.env` file containing secrets.
+## GitHub upload
+Upload the **contents of this folder** into your repository root so that `index.html`, `app.js`, `styles.css`, `platform.js`, `package.json` and the `games/` folder are at the top level.
 
-## Production next steps
-- Deploy the Vite frontend.
-- Deploy the Node/WebSocket server on a host that supports persistent WebSockets.
-- Add real authentication/database (e.g. Supabase/Firebase).
-- Make game state server-authoritative.
-- Finish Ludo, full chess engine, racing and battle mechanics.
-- Add rate limiting, moderation, anti-cheat telemetry and backups.
-- Replace demo art/audio with licensed or original assets.
+Do not upload secrets or a real `.env` file.

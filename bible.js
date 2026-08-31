@@ -1,16 +1,1 @@
-export function mountBible(mount) {
-  const questions=[
-    ["Who built the ark?","Noah",["Moses","Noah","David","Peter"]],
-    ["Where was Jesus born?","Bethlehem",["Jerusalem","Nazareth","Bethlehem","Capernaum"]],
-    ["How many disciples did Jesus choose?","12",["7","10","12","40"]],
-    ["Who defeated Goliath?","David",["Saul","David","Samuel","Joshua"]],
-    ["What is the first book of the Bible?","Genesis",["Exodus","Genesis","Matthew","Psalms"]]
-  ];
-  let i=0,score=0;
-  const draw=()=>{
-    if(i>=questions.length){mount.innerHTML=`<div class="game-stage"><div><div class="big-emoji">🏆</div><div class="game-result">You scored ${score}/${questions.length}</div><p>Reward: <b>${score*50} XP</b></p><button class="btn primary" id="again">Play Again</button></div></div>`;mount.querySelector("#again").onclick=()=>{i=0;score=0;draw()};return}
-    const [q,a,opts]=questions[i];
-    mount.innerHTML=`<div class="game-stage"><div class="quiz-wrap"><span class="eyebrow">BIBLE CHALLENGE • ${i+1}/${questions.length}</span><h3>${q}</h3>${opts.map(x=>`<button class="btn ghost quiz-option" data-a="${x}">${x}</button>`).join("")}</div></div>`;
-    mount.querySelectorAll(".quiz-option").forEach(b=>b.onclick=()=>{if(b.dataset.a===a)score++;i++;draw()});
-  }; draw();
-}
+export function mountBible(root,{finish}){const qs=[["Who led the Israelites out of Egypt?",["Moses","David","Joshua","Peter"],0],["How many books are in the New Testament?",["27","39","66","12"],0],["Who defeated Goliath?",["Saul","David","Samson","Solomon"],1],["Where was Jesus born?",["Nazareth","Bethlehem","Jerusalem","Capernaum"],1],["Who was thrown into the lions' den?",["Daniel","Elijah","Paul","Isaiah"],0],["What is the first book of the Bible?",["Genesis","Exodus","Matthew","Psalms"],0],["Who betrayed Jesus?",["Peter","Judas Iscariot","Thomas","John"],1],["What did Noah build?",["Temple","Tower","Ark","Palace"],2]];let i=0,score=0,streak=0;root.innerHTML=`<div class="game-stage"><div class="game-hud"><span class="hud-item">QUESTION <b id="n">1</b>/8</span><span class="hud-item">SCORE <b id="s">0</b></span><span class="hud-item">STREAK <b id="st">0</b></span></div><div class="panel"><div class="quiz-q" id="q"></div><div class="answers" id="a"></div></div></div>`;const q=root.querySelector("#q"),a=root.querySelector("#a");function render(){if(i>=qs.length){alert(`Quiz complete! Score ${score}`);finish(score,30+score/2);return}root.querySelector("#n").textContent=i+1;q.textContent=qs[i][0];a.innerHTML=qs[i][1].map((v,j)=>`<button data-i="${j}">${v}</button>`).join("");a.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===qs[i][2];b.classList.add(ok?"correct":"wrong");if(ok){score+=100+streak*20;streak++}else streak=0;root.querySelector("#s").textContent=score;root.querySelector("#st").textContent=streak;setTimeout(()=>{i++;render()},450)})}render()}

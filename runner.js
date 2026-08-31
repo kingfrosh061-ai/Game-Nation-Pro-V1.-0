@@ -1,30 +1,8 @@
-export function mountRunner(mount) {
-  let score = 0, running = false, timer = null;
-  mount.innerHTML = `
-    <div class="runner-stage" tabindex="0">
-      <div class="runner-road"><div class="runner-lane"></div><div class="runner-player">🏃</div><div class="runner-obstacle">🚧</div><div class="runner-coin">🪙</div></div>
-    </div>
-    <div class="game-hud"><b id="runnerScore">Score: 0</b><span id="runnerStatus">Ready</span></div>
-    <div class="game-actions"><button class="btn primary" id="runnerStart">Start Run</button><button class="btn ghost" id="runnerLeft">⬅️</button><button class="btn ghost" id="runnerRight">➡️</button></div>
-    <p class="game-log">Use the buttons, arrow keys or A/D. Dodge obstacles and collect coins.</p>`;
-  const road=mount.querySelector(".runner-road"), player=mount.querySelector(".runner-player");
-  const obstacle=mount.querySelector(".runner-obstacle"), coin=mount.querySelector(".runner-coin");
-  let lane=1, obstacleY=-80, coinY=-250, scoreEl=mount.querySelector("#runnerScore"), status=mount.querySelector("#runnerStatus");
-  const setLane=()=>player.style.left=(lane===0?"20%":lane===1?"50%":"80%");
-  const move=d=>{lane=Math.max(0,Math.min(2,lane+d));setLane()};
-  const stop=()=>{running=false;clearInterval(timer);status.textContent="Run over";localStorage.setItem("gnp_last_runner_score",score)};
-  const tick=()=>{
-    obstacleY+=7; coinY+=8;
-    if(obstacleY>330){obstacleY=-80;score+=20}
-    if(coinY>330){coinY=-250;score+=10}
-    obstacle.style.top=obstacleY+"px";coin.style.top=coinY+"px";
-    scoreEl.textContent="Score: "+score;
-    if(obstacleY>220 && obstacleY<300 && lane===1){stop();status.textContent="Crash! Tap Start to try again."}
-    if(coinY>220 && coinY<300){score+=25;coinY=-350}
-  };
-  mount.querySelector("#runnerStart").onclick=()=>{score=0;running=true;status.textContent="Running";clearInterval(timer);timer=setInterval(tick,80)};
-  mount.querySelector("#runnerLeft").onclick=()=>running&&move(-1);
-  mount.querySelector("#runnerRight").onclick=()=>running&&move(1);
-  mount.querySelector(".runner-stage").onkeydown=e=>{if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")move(-1);if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")move(1)};
-  setLane();
-}
+export function mountRunner(root,{finish}){root.innerHTML=`<div class="game-stage"><div class="game-hud"><span class="hud-item">SCORE <b id="s">0</b></span><span class="hud-item">COINS <b id="c">0</b></span><span class="hud-item">SPEED <b id="sp">1</b>x</span></div><canvas class="game-canvas" id="cv" width="800" height="480"></canvas><div class="game-controls"><button id="l">← Lane</button><button id="j">JUMP</button><button id="r">Lane →</button><button id="start" class="primary">START RUN</button></div><div class="status">Keyboard: A/D or ←/→ to change lanes • Space to jump</div></div>`;
+const c=root.querySelector("#cv"),x=c.getContext("2d"),score=root.querySelector("#s"),coins=root.querySelector("#c"),spd=root.querySelector("#sp");let lane=1,y=390,jump=0,ob=[],co=[],running=false,t=0,sc=0,cc=0,last=0;
+function spawn(){ob.push({lane:Math.floor(Math.random()*3),y:-40});if(Math.random()<.7)co.push({lane:Math.floor(Math.random()*3),y:-80})}
+function draw(){x.clearRect(0,0,800,480);let g=x.createLinearGradient(0,0,0,480);g.addColorStop(0,"#081225");g.addColorStop(1,"#061018");x.fillStyle=g;x.fillRect(0,0,800,480);x.fillStyle="#111b2b";x.beginPath();x.moveTo(230,480);x.lineTo(570,480);x.lineTo(470,120);x.lineTo(330,120);x.closePath();x.fill();for(let i=0;i<3;i++){let xx=330+i*70;x.strokeStyle="#6fdcff44";x.lineWidth=3;x.beginPath();x.moveTo(xx,480);x.lineTo(400+(i-1)*35,120);x.stroke()}for(const o of ob){let xx=360+o.lane*70;o.y+=2.8*(1+sc/8000);x.fillStyle="#ff526c";x.fillRect(xx-18,o.y,36,28);x.fillStyle="#ffd5da";x.fillRect(xx-10,o.y+5,20,7)}for(const q of co){let xx=360+q.lane*70;q.y+=2.8*(1+sc/8000);x.fillStyle="#ffd75a";x.beginPath();x.arc(xx,q.y,10,0,7);x.fill()}let px=360+lane*70,py=y-jump;x.fillStyle="#65e4ff";x.beginPath();x.arc(px,py,18,0,7);x.fill();x.fillStyle="#fff";x.fillRect(px-7,py-4,4,4);x.fillRect(px+4,py-4,4,4)}
+function loop(ts){if(!running)return;let dt=Math.min(40,ts-last);last=ts;t+=dt;if(t>850){spawn();t=0}for(const o of ob){if(o.lane===lane&&Math.abs(o.y-(y-jump))<32&&jump<18){running=false;draw();alert(`Run over! Score ${Math.floor(sc)}`);finish(Math.floor(sc),Math.max(15,Math.floor(sc/30)));return}}for(let i=co.length-1;i>=0;i--){if(co[i].lane===lane&&Math.abs(co[i].y-(y-jump))<25){cc++;co.splice(i,1)}}ob=ob.filter(o=>o.y<520);co=co.filter(q=>q.y<520);sc+=dt*.18;score.textContent=Math.floor(sc);coins.textContent=cc;spd.textContent=(1+Math.floor(sc/800));draw();requestAnimationFrame(loop)}
+function start(){if(running)return;running=true;lane=1;y=390;jump=0;ob=[];co=[];sc=0;cc=0;last=performance.now();requestAnimationFrame(loop)}
+function move(d){lane=Math.max(0,Math.min(2,lane+d))}
+root.querySelector("#l").onclick=()=>move(-1);root.querySelector("#r").onclick=()=>move(1);root.querySelector("#j").onclick=()=>{if(!jump)jump=70;const z=setInterval(()=>{jump-=5;if(jump<=0)clearInterval(z)},30)};root.querySelector("#start").onclick=start;window.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="a")move(-1);if(e.key==="ArrowRight"||e.key==="d")move(1);if(e.code==="Space"&&!jump)jump=70};draw()}
