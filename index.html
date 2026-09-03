@@ -1,78 +1,149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#080b12">
-  <title>Game Nation Pro — V2.0</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Game Nation Pro">
+  <title>Game Nation Pro — Premium Gaming Hub</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="app-shell">
+  <!-- TOP NAVIGATION -->
   <header class="topbar">
     <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
-    <a class="brand" href="#home"><span class="brand-mark">GN</span><span>GAME NATION <b>PRO</b></span></a>
-    <div class="top-stats"><span id="navLevel">LV 1</span><span id="navXP">0 XP</span></div>
+    <a class="brand" href="#home">
+      <span class="brand-mark">GN</span>
+      <span>GAME NATION <b>PRO</b></span>
+    </a>
+    <div class="top-stats">
+      <span id="navLevel">LV 1</span>
+      <span id="navXP">0 XP</span>
+      <button class="icon-btn" id="soundToggle" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+    </div>
   </header>
 
+  <!-- MAIN CONTENT -->
   <main>
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-copy">
-        <span class="eyebrow">V2.0 • PREMIUM GAME BUILD</span>
-        <h1>Play. Compete.<br><em>Connect.</em></h1>
-        <p>A polished mobile-first game hub with real playable arcade, board, quiz, driving, racing, action and puzzle experiences.</p>
+        <span class="eyebrow">V2.1 • PREMIUM GAMING HUB</span>
+        <h1>Play. Compete.<br><em>Dominate.</em></h1>
+        <p>Premium arcade, racing, action, strategy and puzzle games with multiplayer support, achievements, and professional graphics.</p>
         <div class="hero-actions">
           <button class="primary" data-launch="runner">▶ Play Neon Runner</button>
-          <button class="secondary" data-launch="ludo">🎲 Play Ludo</button>
+          <button class="secondary" data-launch="race">🏎 Play Nitro Race</button>
         </div>
       </div>
-      <div class="hero-orb"><div class="orb-ring"></div><div class="orb-core">GN</div></div>
+      <div class="hero-orb">
+        <div class="orb-ring"></div>
+        <div class="orb-core">GN</div>
+      </div>
     </section>
 
+    <!-- GAMES LIBRARY -->
     <section class="section" id="games">
-      <div class="section-head"><div><span class="eyebrow">GAME LIBRARY</span><h2>Choose your arena</h2></div><span class="live-pill">● PLAYABLE</span></div>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">GAME LIBRARY</span>
+          <h2>Choose your arena</h2>
+        </div>
+        <span class="live-pill">● 8 GAMES PLAYABLE</span>
+      </div>
       <div class="game-grid" id="gameGrid"></div>
     </section>
 
+    <!-- PLAYER PROFILE & MULTIPLAYER -->
     <section class="section split">
       <div class="panel">
-        <span class="eyebrow">PLAYER</span><h2 id="profileName">Player</h2>
-        <div class="level-row"><strong id="levelText">Level 1</strong><span id="xpText">0 XP</span></div>
-        <div class="progress"><i id="xpBar"></i></div>
+        <span class="eyebrow">PLAYER</span>
+        <h2 id="profileName">Player</h2>
+        <div class="level-row">
+          <strong id="levelText">Level 1</strong>
+          <span id="xpText">0 XP</span>
+        </div>
+        <div class="progress">
+          <i id="xpBar"></i>
+        </div>
         <div class="mini-grid">
-          <div><b id="gamesPlayed">0</b><small>Games</small></div>
-          <div><b id="bestScore">0</b><small>Best score</small></div>
-          <div><b id="achievementCount">0</b><small>Achievements</small></div>
+          <div>
+            <b id="gamesPlayed">0</b>
+            <small>Games</small>
+          </div>
+          <div>
+            <b id="bestScore">0</b>
+            <small>Best score</small>
+          </div>
+          <div>
+            <b id="achievementCount">0</b>
+            <small>Achievements</small>
+          </div>
         </div>
         <button class="secondary wide" id="renameBtn">Edit player name</button>
       </div>
       <div class="panel">
-        <span class="eyebrow">MULTIPLAYER</span><h2>Private rooms</h2>
-        <p>Create a room code for future real-time matches. The V2.0 client is structured for the multiplayer backend.</p>
-        <div class="room-actions"><button class="primary" id="createRoom">Create room</button><button class="secondary" id="joinRoom">Join room</button></div>
+        <span class="eyebrow">MULTIPLAYER</span>
+        <h2>Private Rooms</h2>
+        <p>Create or join friend rooms for real-time Battle Arena matches. Connect via room code and dominate together.</p>
+        <div class="room-actions">
+          <button class="primary" id="createRoom">Create Room</button>
+          <button class="secondary" id="joinRoom">Join Room</button>
+        </div>
         <div id="roomOutput" class="room-output hidden"></div>
       </div>
     </section>
 
+    <!-- LEADERBOARD -->
     <section class="section" id="leaderboard">
-      <div class="section-head"><div><span class="eyebrow">COMPETE</span><h2>Leaderboard</h2></div></div>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">COMPETE</span>
+          <h2>Leaderboard</h2>
+        </div>
+      </div>
       <div class="leaderboard" id="leaderboardList"></div>
     </section>
 
+    <!-- DAILY CHALLENGE -->
     <section class="section">
-      <div class="panel challenge"><div><span class="eyebrow">DAILY CHALLENGE</span><h2>Earn 150 XP</h2><p>Finish any game with a score above 500.</p></div><button class="primary" data-launch="puzzle">Take challenge</button></div>
+      <div class="panel challenge">
+        <div>
+          <span class="eyebrow">DAILY CHALLENGE</span>
+          <h2>Earn 150 XP</h2>
+          <p>Finish any game with a score above 500. Claim your reward!</p>
+        </div>
+        <button class="primary" data-launch="puzzle">🎮 Play Now</button>
+      </div>
     </section>
   </main>
 
-  <footer>GAME NATION PRO <span>V2.0</span> • Built for mobile & desktop</footer>
+  <footer>
+    GAME NATION PRO <span>V2.1</span> • Built for mobile & desktop
+  </footer>
 </div>
 
+<!-- GAME MODAL -->
 <div class="modal hidden" id="gameModal">
   <div class="modal-card">
-    <div class="modal-head"><div><span class="eyebrow" id="gameCat"></span><h2 id="gameTitle"></h2></div><button class="icon-btn" id="closeModal">✕</button></div>
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow" id="gameCat"></span>
+        <h2 id="gameTitle"></h2>
+      </div>
+      <button class="icon-btn" id="closeModal">✕</button>
+    </div>
     <div id="gameMount"></div>
   </div>
 </div>
+
+<!-- AUDIO SYSTEM -->
+<audio id="bgMusic" loop volume="0.3"></audio>
+<audio id="sfxChannel"></audio>
+
 <script type="module" src="./app.js"></script>
 </body>
 </html>
